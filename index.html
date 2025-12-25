@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday JNT!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Chewy', cursive;
+            background-color: #fff;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            color: #ff66b2;
+        }
+
+        .container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Styling untuk background dengan gambar */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        /* Screen/halaman */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: transform 0.8s ease;
+            transform: translateX(100%);
+            z-index: 1;
+            background-color: rgba(255, 255, 255, 0.85);
+        }
+
+        .screen.active {
+            transform: translateX(0);
+        }
+
+        /* Navigasi halaman */
+        .nav-buttons {
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background-color: #ff66b2;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+            background-color: #ff3385;
+        }
+
+        /* Halaman 1 - Password */
+        .password-screen h1 {
+            font-size: 2.5rem;
+            color: #ff66b2;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 0px #ffb3d9;
+        }
+
+        .password-input {
+            padding: 15px 25px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            border: 3px solid #ff66b2;
+            background-color: #fff0f7;
+            color: #ff3385;
+            font-family: 'Chewy', cursive;
+            text-align: center;
+            outline: none;
+            width: 80%;
+            max-width: 400px;
+        }
+
+        .password-input::placeholder {
+            color: #ffb3d9;
+        }
+
+        .password-btn {
+            margin-top: 30px;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            border: none;
+            background-color: #ff66b2;
+            color: white;
+            font-family: 'Chewy', cursive;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 0 #ff3385;
+        }
+
+        .password-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #ff3385;
+        }
+
+        .password-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 3px 0 #ff3385;
+        }
+
+        .error-message {
+            color: #ff3385;
+            margin-top: 15px;
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* Halaman 2 - Kue */
+        .cake-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .cake {
+            position: relative;
+            width: 200px;
+            height: 100px;
+            margin-bottom: 50px;
+        }
+
+        .cake-body {
+            position: absolute;
+            bottom: 0;
+            width: 200px;
+            height: 80px;
+            background: linear-gradient(to top, #ff99cc, #ff66b2);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .cake-top {
+            position: absolute;
+            bottom: 80px;
+            width: 220px;
+            height: 40px;
+            background: linear-gradient(to top, #ffccdd, #ff99cc);
+            border-radius: 50%;
+        }
+
+        .candle {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 40px;
+            background-color: #ffcc00;
+            border-radius: 5px;
+        }
+
+        .flame {
+            position: absolute;
+            bottom: 160px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 30px;
+            background-color: #ff9900;
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.8s infinite alternate;
+            box-shadow: 0 0 15px #ff9900;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.1); }
+        }
+
+        .blow-btn {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            border: none;
+            background-color: #ff66b2;
+            color: white;
+            font-family: 'Chewy', cursive;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 0 #ff3385;
+            margin-top: 30px;
+        }
+
+        .blow-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #ff3385;
+        }
+
+        .celebration {
+            position: absolute;
+            font-size: 3rem;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            z-index: 10;
+            transition: opacity 0.5s;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            opacity: 0;
+        }
+
+        /* Halaman 3 - Foto dan Surat */
+        .gallery-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .photo-frame {
+            width: 100%;
+            height: 150px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 5px solid #ff66b2;
+            background-color: #ffccdd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .letter-container {
+            width: 100%;
+            max-width: 700px;
+            background-color: #fff0f7;
+            border: 5px dashed #ff66b2;
+            border-radius: 20px;
+            padding: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .letter {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #ff3385;
+            white-space: pre-line;
+        }
+
+        .typed-cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: #ff3385;
+            margin-left: 2px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Halaman 4 - Akhir */
+        .final-screen h1 {
+            font-size: 3rem;
+            color: #ff66b2;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 0px #ffb3d9;
+        }
+
+        .hug-btn {
+            padding: 15px 50px;
+            font-size: 1.8rem;
+            border-radius: 50px;
+            border: none;
+            background-color: #ff66b2;
+            color: white;
+            font-family: 'Chewy', cursive;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 0 #ff3385;
+            margin-top: 30px;
+        }
+
+        .hug-btn:hover {
+            transform: scale(1.1);
+            background-color: #ff3385;
+            box-shadow: 0 8px 0 #e60073;
+        }
+
+        /* Icon yang mengambang */
+        .floating-icons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 24px;
+            color: #ff66b2;
+            opacity: 0.6;
+            animation: float 8s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        /* Efek hujan icon saat button ditekan */
+        .icon-rain {
+            position: absolute;
+            top: -50px;
+            font-size: 24px;
+            color: #ff66b2;
+            z-index: 5;
+            animation: rain linear forwards;
+        }
+
+        @keyframes rain {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive untuk mobile */
+        @media (max-width: 768px) {
+            .password-screen h1 {
+                font-size: 2rem;
+            }
+            
+            .password-input {
+                font-size: 1.2rem;
+                padding: 12px 20px;
+            }
+            
+            .photo-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .photo-frame {
+                height: 130px;
+            }
+            
+            .letter-container {
+                max-height: 250px;
+                padding: 15px;
+            }
+            
+            .letter {
+                font-size: 1rem;
+            }
+            
+            .nav-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cake {
+                width: 150px;
+                height: 75px;
+            }
+            
+            .cake-body {
+                width: 150px;
+                height: 60px;
+            }
+            
+            .cake-top {
+                width: 170px;
+                height: 30px;
+                bottom: 60px;
+            }
+            
+            .candle {
+                bottom: 90px;
+            }
+            
+            .flame {
+                bottom: 120px;
+            }
+            
+            .final-screen h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background dengan gambar -->
+    <div class="background"></div>
+    
+    <!-- Icon mengambang di background -->
+    <div class="floating-icons" id="floating-icons"></div>
+    
+    <!-- Halaman 1: Password -->
+    <div class="screen password-screen active" id="screen1">
+        <h1>ENTER YOUR MIDDLE NAME</h1>
+        <input type="text" class="password-input" id="password-input" placeholder="Type here...">
+        <button class="password-btn" id="password-btn">ENTER</button>
+        <div class="error-message" id="error-message">Wrong answer! Try again.</div>
+    </div>
+    
+    <!-- Halaman 2: Kue -->
+    <div class="screen cake-screen" id="screen2">
+        <div class="cake-container">
+            <div class="cake">
+                <div class="cake-body"></div>
+                <div class="cake-top"></div>
+                <div class="candle"></div>
+                <div class="flame" id="flame"></div>
+            </div>
+            <button class="blow-btn" id="blow-btn">BLOW THE CANDLE!</button>
+        </div>
+        <div class="celebration" id="celebration">🎊</div>
+    </div>
+    
+    <!-- Halaman 3: Foto dan Surat -->
+    <div class="screen gallery-screen" id="screen3">
+        <div class="gallery-container">
+            <div class="photo-grid">
+                <div class="photo-frame"><img src="file.jpg" alt="Photo 1"></div>
+                <div class="photo-frame"><img src="file.jpg" alt="Photo 2"></div>
+                <div class="photo-frame"><img src="file.jpg" alt="Photo 3"></div>
+                <div class="photo-frame"><img src="file.jpg" alt="Photo 4"></div>
+            </div>
+            <div class="letter-container">
+                <div class="letter" id="letter-text"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Halaman 4: Akhir -->
+    <div class="screen final-screen" id="screen4">
+        <h1>THAT'S ALL, ILY JNT!</h1>
+        <button class="hug-btn" id="hug-btn">MANA IHH JNT PLK!</button>
+    </div>
+    
+    <!-- Tombol navigasi -->
+    <div class="nav-buttons">
+        <button class="nav-btn" id="prev-btn"><i class="fas fa-chevron-left"></i></button>
+        <button class="nav-btn" id="next-btn"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <script>
+        // Data untuk website
+        const letterContent = `HAPPY BIRTHDAY JNT!! YEAYYYYYYYY, FINALLY UDAH TANGGAL 26, I THOUGHT OUR FRIENDSHIP GABAKAL SAMPE U ULTAH TAU. I'M SO GRATEFUL BECAUSE YOU ALREADY EXISTS IN MY WORLD, BECAUSE I REALLY LOVE YOU, YOU ARE MY BEST FRIEND FOREVER EVEN THO KITA MASIH BELUM KETEMU C💔💔(soon bakal ketemu). thanks for making this year so happy for me, if you didn’t come to my life, I bet this year will be so flat and boring because who would understand me except you? who would have the same humor as me? the same taste as me and the same mindset as me? like you're really my twin anjir, u itu i versi cewe jadi i seneng banget bisa kenal u and bisa nemenin u sampe ultah u, YEAYY. I'm so sowwy because i cuma bisa kasih ini soalnya kita nih masih virtual anjil, if we're not that far, I will give you THE BEST CAKE YOU WILL EVER TRY! I'M WISHING ALL THE BEST FOR HOU, thanks for surviving until this day, jnt. I'm so happy to meet you, thanks for coming to my life, i hope with this age, you will be 100x better than before, semoga u bisa move on and manifesting you jadi nyata!! i hope our friendship bisa bertahan sampe we will reach our dream(becoming an of artist and live in nyc apart)`;
+        
+        const password = "almira";
+        let currentScreen = 1;
+        let letterTyped = false;
+        
+        // Elemen DOM
+        const screens = document.querySelectorAll('.screen');
+        const passwordInput = document.getElementById('password-input');
+        const passwordBtn = document.getElementById('password-btn');
+        const errorMessage = document.getElementById('error-message');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const blowBtn = document.getElementById('blow-btn');
+        const flame = document.getElementById('flame');
+        const celebration = document.getElementById('celebration');
+        const letterText = document.getElementById('letter-text');
+        const hugBtn = document.getElementById('hug-btn');
+        const floatingIcons = document.getElementById('floating-icons');
+        
+        // Inisialisasi icon mengambang
+        function initFloatingIcons() {
+            const icons = ['🎂', '🎁', '🎈', '🎀', '🌸', '💖', '💕', '✨', '🥳', '🎉'];
+            
+            for (let i = 0; i < 15; i++) {
+                const icon = document.createElement('div');
+                icon.classList.add('floating-icon');
+                icon.textContent = icons[Math.floor(Math.random() * icons.length)];
+                icon.style.left = `${Math.random() * 100}%`;
+                icon.style.animationDuration = `${8 + Math.random() * 10}s`;
+                icon.style.animationDelay = `${Math.random() * 5}s`;
+                icon.style.fontSize = `${20 + Math.random() * 20}px`;
+                floatingIcons.appendChild(icon);
+            }
+        }
+        
+        // Fungsi untuk membuat efek hujan icon
+        function createIconRain(button) {
+            const icons = ['🎂', '🎁', '🎈', '🎀', '🌸', '💖', '💕', '✨', '🥳', '🎉'];
+            const rect = button.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            
+            for (let i = 0; i < 20; i++) {
+                const icon = document.createElement('div');
+                icon.classList.add('icon-rain');
+                icon.textContent = icons[Math.floor(Math.random() * icons.length)];
+                icon.style.left = `${x + (Math.random() * 100 - 50)}px`;
+                icon.style.animationDuration = `${1 + Math.random() * 2}s`;
+                icon.style.fontSize = `${20 + Math.random() * 15}px`;
+                document.body.appendChild(icon);
+                
+                // Hapus icon setelah animasi selesai
+                setTimeout(() => {
+                    icon.remove();
+                }, 3000);
+            }
+        }
+        
+        // Fungsi untuk berpindah halaman
+        function goToScreen(screenNumber) {
+            screens.forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            document.getElementById(`screen${screenNumber}`).classList.add('active');
+            currentScreen = screenNumber;
+            
+            // Update tombol navigasi
+            prevBtn.style.display = screenNumber === 1 ? 'none' : 'flex';
+            nextBtn.style.display = screenNumber === 4 ? 'none' : 'flex';
+            
+            // Jika halaman 3, mulai efek mengetik surat
+            if (screenNumber === 3 && !letterTyped) {
+                typeLetter();
+                letterTyped = true;
+            }
+        }
+        
+        // Fungsi untuk efek mengetik surat
+        function typeLetter() {
+            let i = 0;
+            const speed = 30; // Kecepatan mengetik (ms)
+            
+            function typeWriter() {
+                if (i < letterContent.length) {
+                    letterText.innerHTML = letterContent.substring(0, i + 1) + '<span class="typed-cursor">|</span>';
+                    i++;
+                    setTimeout(typeWriter, speed);
+                } else {
+                    letterText.innerHTML = letterContent;
+                }
+            }
+            
+            typeWriter();
+        }
+        
+        // Event listener untuk password
+        passwordBtn.addEventListener('click', () => {
+            if (passwordInput.value.toLowerCase() === password) {
+                goToScreen(2);
+                createIconRain(passwordBtn);
+            } else {
+                errorMessage.style.opacity = '1';
+                setTimeout(() => {
+                    errorMessage.style.opacity = '0';
+                }, 2000);
+                passwordInput.value = '';
+            }
+        });
+        
+        passwordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                passwordBtn.click();
+            }
+        });
+        
+        // Event listener untuk meniup lilin
+        blowBtn.addEventListener('click', () => {
+            flame.style.opacity = '0';
+            celebration.style.opacity = '1';
+            blowBtn.disabled = true;
+            blowBtn.textContent = "HAPPY BIRTHDAY!";
+            createIconRain(blowBtn);
+            
+            setTimeout(() => {
+                celebration.style.opacity = '0';
+            }, 3000);
+        });
+        
+        // Event listener untuk tombol hug
+        hugBtn.addEventListener('click', () => {
+            hugBtn.textContent = "VIRTUAL HUG SENT! 💖";
+            hugBtn.disabled = true;
+            createIconRain(hugBtn);
+            
+            setTimeout(() => {
+                hugBtn.textContent = "MANA IHH JNT PLK!";
+                hugBtn.disabled = false;
+            }, 2000);
+        });
+        
+        // Event listener untuk tombol navigasi
+        prevBtn.addEventListener('click', () => {
+            if (currentScreen > 1) {
+                goToScreen(currentScreen - 1);
+            }
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            if (currentScreen < 4) {
+                // Jika di halaman password, harus memasukkan password dulu
+                if (currentScreen === 1) {
+                    if (passwordInput.value.toLowerCase() === password) {
+                        goToScreen(currentScreen + 1);
+                    } else {
+                        errorMessage.style.opacity = '1';
+                        setTimeout(() => {
+                            errorMessage.style.opacity = '0';
+                        }, 2000);
+                    }
+                } else {
+                    goToScreen(currentScreen + 1);
+                }
+            }
+        });
+        
+        // Inisialisasi
+        initFloatingIcons();
+        prevBtn.style.display = 'none';
+        
+        // Tambahkan event listener untuk semua button agar menghasilkan efek hujan icon
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function() {
+                createIconRain(this);
+            });
+        });
+    </script>
+</body>
+</html>
